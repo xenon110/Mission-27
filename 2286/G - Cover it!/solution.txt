@@ -1,0 +1,52 @@
+fun main() {
+    val t = readLine()!!.toInt()
+ 
+    repeat(t) {
+        val (n, m) = readLine()!!.split(" ").map { it.toInt() }
+ 
+        val adj = Array(n + 1) { mutableListOf<Int>() }
+ 
+        repeat(m) {
+            val (u, v) = readLine()!!.split(" ").map { it.toInt() }
+            adj[u].add(v)
+            adj[v].add(u)
+        }
+ 
+        val visited = BooleanArray(n + 1)
+        val queue = ArrayDeque<Int>()
+        val chosen = mutableListOf<Int>()
+ 
+        queue.add(1)
+        visited[1] = true
+ 
+        val level = IntArray(n + 1)
+ 
+        while (queue.isNotEmpty()) {
+            val u = queue.removeFirst()
+ 
+            if (level[u] % 2 == 0) {
+                chosen.add(u)
+            }
+ 
+            for (v in adj[u]) {
+                if (!visited[v]) {
+                    visited[v] = true
+                    level[v] = level[u] + 1
+                    queue.add(v)
+                }
+            }
+        }
+ 
+        if (chosen.size > n / 2) {
+            chosen.clear()
+            for (i in 1..n) {
+                if (level[i] % 2 == 1) {
+                    chosen.add(i)
+                }
+            }
+        }
+ 
+        println(chosen.size)
+        println(chosen.joinToString(" "))
+    }
+}
