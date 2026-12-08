@@ -1,0 +1,22 @@
+fun main() {
+    val t = readLine()!!.toInt()
+ 
+    repeat(t) {
+        val s = readLine()!!
+ 
+        val sorted = s.toCharArray().sorted()
+ 
+        var isDiverse = true
+ 
+        for (i in 1 until sorted.size) {
+            if (sorted[i] == sorted[i - 1] ||
+                sorted[i] - sorted[i - 1] != 1
+            ) {
+                isDiverse = false
+                break
+            }
+        }
+ 
+        println(if (isDiverse) "Yes" else "No")
+    }
+}
